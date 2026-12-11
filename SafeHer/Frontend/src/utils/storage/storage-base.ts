@@ -6,17 +6,31 @@ export abstract class StorageBase {
     console.warn(...args);
   }
 
-  protected log(...args: unknown[]): void {
-    console.log(...args);
+  protected abstract retrieve(key: string): Promise<string | null>;
+  protected abstract store(key: string, value: string): Promise<void>;
+  protected abstract delete(key: string): Promise<void>;
+
+  async getItem<T = string>(key: string, fallback: T = null as T): Promise<T> {
+    try {
+      const raw = await this.retrieve(key);
+      if (raw === null || raw === undefined) return fallback;
+      try {
+        return JSON.parse(raw) as T;
+      } catch {
+        return raw as unknown as T;
+      }
+    } catch (e) {
+      this.warn("getItem", key, e);
+      return fallback;
+    }
   }
 
-  protected error(...args: unknown[]): void {
-    console.error(...args);
+  async setItem(key: string, value: unknown): Promise<void> {
+    const raw = typeof value === "string" ? value : JSON.stringify(value);
+    await this.store(key, raw);
   }
 
-  abstract getItem(key: string): Promise<string | null>;
-  abstract setItem(key: string, value: string): Promise<void>;
-  abstract removeItem(key: string): Promise<void>;
-  abstract clear(): Promise<void>;
-  abstract getAllKeys(): Promise<readonly string[]>;
+  async removeItem(key: string): Promise<void> {
+    await this.delete(key);
+  }
 }
