@@ -15,7 +15,7 @@ export default function Gate() {
     (async () => {
       const pin = await storage.secureGet(PIN_KEY, null);
       if (pin) router.replace("/lock");
-      else router.replace("/setup-pin");
+      else router.replace("//set-up");
     })();
   }, [router]);
 
