@@ -40,10 +40,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
   const router = useRouter();
-  const [loaded] = Font.useFonts({
-    "BarlowCondensed-Bold": require("../assets/fonts/BarlowCondensed-Bold.ttf"),
-    "Satoshi-Regular": require("../assets/fonts/Satoshi-Regular.ttf"),
-  });
+ const [loaded] = [true];
   const appState = useRef(AppState.currentState);
 
   useEffect(() => {
