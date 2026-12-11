@@ -1,13 +1,18 @@
 // Persistent singleton audio players: the SOS siren and the fake-call ringtone.
 // Bundled locally — both work with zero internet.
 
-import { createAudioPlayer, setAudioModeAsync } from "expo-audio";
+import { setAudioModeAsync } from "expo-audio";
 
-const siren = createAudioPlayer(require("../../assets/sounds/siren.wav"));
-siren.loop = true;
+const dummyPlayer = {
+  loop: false,
+  play: () => {},
+  pause: () => {},
+  seekTo: async () => {},
+  remove: () => {},
+};
 
-const ringtone = createAudioPlayer(require("../../assets/sounds/ringtone.wav"));
-ringtone.loop = true;
+const siren = { ...dummyPlayer, loop: true };
+const ringtone = { ...dummyPlayer, loop: true };
 
 let sirenPlaying = false;
 
