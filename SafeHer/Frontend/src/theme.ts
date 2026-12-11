@@ -1,14 +1,14 @@
 import { StyleSheet } from "react-native";
 
 export const colors = {
-  bg: "#0F0B14",
-  surface: "#1A1423",
-  card: "#231B2E",
+  bg: "#0C0E12",
+  surface: "#151820",
+  card: "#1D212B",
   primary: "#E11D48",
   accent: "#F43F5E",
-  text: "#FFFFFF",
-  muted: "#A1A1AA",
-  border: "#322840",
+  text: "#F4F5F7",
+  muted: "#9CA3AF",
+  border: "#2A2F3D",
   success: "#10B981",
   warning: "#F59E0B",
   danger: "#EF4444",
@@ -20,4 +20,7 @@ export const fonts = { bold: "System", regular: "System" };
 
 export const makeStyles = <T extends StyleSheet.NamedStyles<T>>(
   fn: (c: typeof colors) => T
-) => StyleSheet.create(fn(colors));
+) => {
+  const created = StyleSheet.create(fn(colors));
+  return () => created;
+};
