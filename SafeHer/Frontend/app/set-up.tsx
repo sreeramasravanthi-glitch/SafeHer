@@ -43,7 +43,7 @@ export default function SetupPin() {
         router.back();
       } else {
         showToast("PIN saved — SafeHer is locked to you only");
-        router.replace("/(tabs)");
+        router.replace("/tabs");
       }
     } else {
       setError("PINs didn't match — set a new one");
